@@ -59,7 +59,7 @@ AOS (Animate On Scroll) notes:
 
 ## Deployment
 
-This is a static site — it can be hosted on GitHub Pages, Netlify, Vercel (static export), or any static file host. Ensure `matcha_products.json` and `product_img/` are included in the published assets.
+You can run this website by download the zip file and extract it to a folder. Then run the 'index.html' on the live server in VS Code or any coding platform that you use.
 
 ## Contributing
 
