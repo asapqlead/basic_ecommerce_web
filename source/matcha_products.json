@@ -1,0 +1,143 @@
+[
+  {
+    "id": "MK001",
+    "name": "Marukyu Koyamaen - Urasenke School Favored Matcha Seijo no Shiro (20g Can)",
+    "price": 27.18,
+    "rating": 4.8,
+    "numberOfReviews": 156,
+    "description": "Premium ceremonial grade matcha favored by the Urasenke tea school. This exquisite blend offers a refined balance of umami, sweetness, and subtle astringency. Carefully stone-ground from shade-cultivated first harvest leaves in Uji, Kyoto.",
+    "images": ["./source/product_img/mk001.jpg"],
+    "mainImage": ["./source/product_img/mk001-nobg.png"],
+    "real": "Seijo no Shiro"
+  },
+  {
+    "id": "MK002",
+    "name": "Marukyu Koyamaen - Urasenke School Favored Matcha Kiun (20g Can)",
+    "price": 33.18,
+    "rating": 4.9,
+    "numberOfReviews": 203,
+    "description": "A distinguished matcha blend selected by the Urasenke tea school. Features a deep, rich flavor profile with exceptional umami depth and a vibrant jade-green color. Perfect for traditional tea ceremonies and special occasions.",
+    "images": ["./source/product_img/mk002.jpg"],
+    "mainImage": ["./source/product_img/mk002-nobg.png"],
+    "real": "Kiun"
+  },
+  {
+    "id": "MK003",
+    "name": "Marukyu Koyamaen - Omotesenke School Favored Matcha Saiun (20g Can)",
+    "price": 33.18,
+    "rating": 4.6,
+    "numberOfReviews": 287,
+    "description": "An accessible yet high-quality matcha favored by Japanese tea schools for daily practice. Offers a well-balanced flavor with pleasant umami notes and smooth texture. Ideal for both beginners and experienced practitioners.",
+    "images": ["./source/product_img/mk003.jpg"],
+    "mainImage": ["./source/product_img/mk003-nobg.png"],
+    "real": "Saiun"
+  },
+  {
+    "id": "IP001",
+    "name": "Ippodo Tea - Sayaka(40g Can)",
+    "price": 50.0,
+    "rating": 4.8,
+    "numberOfReviews": 342,
+    "description": "Ippodo's most popular matcha and their recommendation for people new to matcha. Sayaka is a smooth, light-hearted tea in the rich category with sweetness and umami accompanied by a hint of bitterness. Perfect for usucha, koicha, and matcha lattes. Available in a convenient 40g can.",
+    "images": [
+      "./source/product_img/ip001_1.webp",
+      "./source/product_img/ip001_2.webp",
+      "./source/product_img/ip001_3.webp",
+      "./source/product_img/ip001_4.webp"
+    ],
+    "mainImage": ["./source/product_img/ip001_1.webp"],
+    "real": "Sayaka"
+  },
+  {
+    "id": "IP002",
+    "name": "Ippodo Tea - Ikuyo (100g Bag)",
+    "price": 81.0,
+    "rating": 4.7,
+    "numberOfReviews": 218,
+    "description": "A medium-bodied matcha with a refreshing bitterness that is slightly more noticeable than its sweetness and umami. Sweet and creamy with floral notes, light-bodied with minimal astringency. Perfect for everyday lattes and usucha. Great for matcha lovers seeking balanced flavor.",
+    "images": [
+      "./source/product_img/ip002_1.webp",
+      "./source/product_img/ip002_2.webp",
+      "./source/product_img/ip002_3.webp",
+      "./source/product_img/ip002_4.webp"
+    ],
+    "mainImage": ["./source/product_img/ip002_1.webp"],
+    "real": "Ikuyo"
+  },
+  {
+    "id": "IP003",
+    "name": "Ippodo Tea - Wakaki (40g Box)",
+    "price": 22.0,
+    "rating": 4.6,
+    "numberOfReviews": 195,
+    "description": "Ippodo's most affordable matcha option, perfect for beginners and daily lattes. Light and crisp with a short finish and pointed astringency with just a hint of sweetness. Excellent for smoothies, baking, and everyday matcha drinking. Great value for 40g of quality powder.",
+    "images": [
+      "./source/product_img/ip003_1.webp",
+      "./source/product_img/ip003_2.webp",
+      "./source/product_img/ip003_3.webp",
+      "./source/product_img/ip003_4.webp"
+    ],
+    "mainImage": ["./source/product_img/ip003_1.webp"],
+    "real": "Wakaki"
+  },
+  {
+    "id": "UM001",
+    "name": "Umi Matcha - Kaorimidori (30g Can)",
+    "price": 25.0,
+    "rating": 4.7,
+    "numberOfReviews": 164,
+    "description": "Kaorimidori (香緑), meaning 'Fragrant Green,' captures the rich aromatic nature of this ceremonial grade matcha. Balanced profile of umami, slight bitterness, and creamy sweetness offers a well-rounded experience perfect for ceremonial preparation.",
+    "images": [
+      "./source/product_img/um001_1.webp",
+      "./source/product_img/um001_2.webp",
+      "./source/product_img/um001_3.webp"
+    ],
+    "mainImage": ["./source/product_img/um001_1-nobg.png"],
+    "real": "Kaorimidori"
+  },
+  {
+    "id": "UM002",
+    "name": "Umi Matcha - Ujihana (30g Can)",
+    "price": 23.0,
+    "rating": 4.6,
+    "numberOfReviews": 138,
+    "description": "A delightful matcha from Uji, Kyoto with floral undertones and smooth umami character. Light and refreshing with natural sweetness, this matcha is perfect for daily enjoyment and makes excellent lattes.",
+    "images": [
+      "./source/product_img/um002_1.webp",
+      "./source/product_img/um002_2.webp",
+      "./source/product_img/um002_3.webp"
+    ],
+    "mainImage": ["./source/product_img/um002_1-nobg.png"],
+    "real": "Ujihana"
+  },
+  {
+    "id": "UM003",
+    "name": "Umi Matcha - Suigaku (30g Can)",
+    "price": 27.0,
+    "rating": 4.8,
+    "numberOfReviews": 127,
+    "description": "Premium ceremonial matcha with deep, complex flavor profile. Features robust umami, elegant sweetness, and a vibrant jade color. Sourced from carefully selected tea gardens in Uji, perfect for traditional whisking.",
+    "images": [
+      "./source/product_img/um003_1.webp",
+      "./source/product_img/um003_2.webp",
+      "./source/product_img/um003_3.webp"
+    ],
+    "mainImage": ["./source/product_img/um003_1-nobg.png"],
+    "real": "Suigaku"
+  },
+  {
+    "id": "UM004",
+    "name": "Umi Matcha - Kirei (30g Can)",
+    "price": 29.0,
+    "rating": 4.9,
+    "numberOfReviews": 149,
+    "description": "Kirei (綺麗) meaning 'beautiful,' this is a top-tier ceremonial matcha with exceptional purity and refinement. Silky smooth with intense umami, natural sweetness, and zero bitterness. A luxurious choice for matcha connoisseurs.",
+    "images": [
+      "./source/product_img/um004_1.webp",
+      "./source/product_img/um004_2.webp",
+      "./source/product_img/um004_3.webp"
+    ],
+    "mainImage": ["./source/product_img/um004_1-nobg.png"],
+    "real": "Kirei"
+  }
+]

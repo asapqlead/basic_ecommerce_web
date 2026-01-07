@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop All</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Aclonica&family=Ancizar+Sans:ital,wght@0,100..1000;1,100..1000&family=Cal+Sans&family=Dangrek&family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Tagesschrift&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Titan+One&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/x-icon" href="product_img/sado_logo3.1.png" />
+    <link rel="stylesheet" href="./css/catalog.css" />
+    <style>
+      .search-wrapper {
+        position: relative;
+      }
+
+      .search-dropdown {
+        position: absolute;
+        top: 0x; /* Adjust depending on navbar height */
+        right: 35px;
+        bottom: -14px;
+        width: 100x;
+        max-width: 85vw;
+        background: white;
+        padding: 10px 15px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: 0.3s ease;
+      }
+
+      .search-dropdown.show {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      #search-input {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        outline: none;
+        font-size: 16px;
+      }
+
+      #close-search {
+        cursor: pointer;
+        font-size: 18px;
+      }
+
+      .cardTab {
+        width: 400px;
+        background-color: #a8d084;
+        color: wheat;
+        position: fixed;
+        inset: 0 -400px 0 auto;
+        display: grid;
+        grid-template-rows: 70px 1fr 70px;
+        z-index: 1;
+        transition: 0.5s;
+      }
+
+      body.showCard .cardTab {
+        inset: 0 0 0 auto;
+      }
+      body.showCard .all-products {
+        transform: translateX(-250px);
+      }
+      .cardTab h1 {
+        padding: 20px;
+        margin: 0;
+        font-weight: 300;
+      }
+      .cardTab .btn {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .cardTab button {
+        background-color: pink;
+        border: none;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .cardTab .btn .close {
+        background-color: white;
+      }
+
+      .cardTab .image {
+        width: 50px;
+        height: 50px;
+      }
+      .cardTab .list {
+        display: grid;
+        grid-template-columns: 70px 150px 50px 1fr;
+        gap: 10px;
+        text-align: center;
+        align-items: center;
+      }
+      .listCard .quantity span {
+        display: inline-block;
+        width: 25px;
+        height: 25px;
+        background-color: pink;
+        border-radius: 50%;
+        cursor: pointer;
+        color: black;
+      }
+      .listCard .quantity span:nth-child(2) {
+        background-color: transparent;
+        color: wheat;
+      }
+      .listCard .list:nth-child(even) {
+        background-color: #97c172;
+      }
+      .listCArd {
+        overflow: auto;
+      }
+      .listCard::-webkit-scrollbar {
+        width: 0;
+      }
+    </style>
+  </head>
+  <body class="">
+    <!-- <div class="search-box">
+      <i id="search-icon" class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="search-input" placeholder="Search..." />
+    </div> -->
+    <div class="nav-bar">
+      <div class="nav-left">
+        <nav>
+          <ul>
+            <li><a href="Index.html">Home</a></li>
+            <li><a href="Index.html#sixth-section">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="logo">
+        <a href="Index.html">
+          <img src="product_img/sado_logo3.1.png" alt="sado-logo" />
+        </a>
+      </div>
+
+      <div class="nav-right">
+        <nav>
+          <ul>
+            <li>
+              <div class="search-wrapper">
+                <div id="search-icon" class="search-icon">
+                  <i class="fa-solid fa-search"></i>
+                </div>
+
+                <!-- DROPDOWN SEARCH BAR -->
+                <div id="search-dropdown" class="search-dropdown">
+                  <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Search..."
+                  />
+                  <i id="close-search" class="fa-solid fa-xmark"></i>
+                </div>
+              </div>
+            </li>
+
+            <li>
+              <div class="cart">
+                <div class="cart-icon">
+                  <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="catalog-page" id="catalogPage">
+      <div class="container">
+        <div class="top-section">
+          <div class="float-text">
+            <p>
+              • shop now • shop now • shop now • shop now • shop now • shop now
+              • shop now • shop now • shop now • shop now • shop now • shop now
+              • shop now • shop now • shop now • shop now • shop now • shop now
+              • shop now • shop now • shop now • shop now
+            </p>
+            <p>
+              • shop now • shop now • shop now • shop now • shop now • shop now
+              • shop now • shop now • shop now • shop now • shop now • shop now
+              • shop now • shop now • shop now • shop now • shop now • shop now
+              • shop now • shop now • shop now • shop now
+            </p>
+          </div>
+          <div class="wave">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+              <path
+                d="M0,70 Q75,20 150,70 T300,70 T450,70 T600,70 T750,70 T900,70 T1050,70 T1200,70 L1200,120 L0,120 Z"
+                class="shape-fill"
+              ></path>
+            </svg>
+          </div>
+        </div>
+        <main>
+          <div class="all-products">
+            <section class="mk">
+              <div class="brand">
+                <p>Marukyu Koyamaen</p>
+              </div>
+              <div class="product">
+                <div class="box" onclick="goToProduct(0)">
+                  <img
+                    src="source/product_img/mk001-nobg.png"
+                    alt="Urasenke School Favored Matcha Seijo no Shiro (20g Can)"
+                  />
+                  <div class="overlay-text">
+                    <p>Seijo no Shiro</p>
+                  </div>
+                </div>
+                <div class="box" onclick="goToProduct(1)">
+                  <img
+                    src="source/product_img/mk002-nobg.png"
+                    alt="Urasenke School Favored Matcha Kiun (20g Can)"
+                  />
+                  <div class="overlay-text">
+                    <p>Kiun</p>
+                  </div>
+                </div>
+                <div class="box" onclick="goToProduct(2)">
+                  <img
+                    src="source/product_img/mk003-nobg.png"
+                    alt="Omotesenke School Favored Matcha Saiun (20g Can)"
+                  />
+                  <div class="overlay-text">
+                    <p>Saiun</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="ip">
+              <div class="brand">
+                <p>Ippodo Tea</p>
+              </div>
+              <div class="product">
+                <div class="box" onclick="goToProduct(3)">
+                  <img
+                    src="source/product_img/ip001_1.webp"
+                    alt="Sayaka(40g Can)"
+                  />
+                  <div class="overlay-text">
+                    <p>Sayaka</p>
+                  </div>
+                </div>
+                <div class="box" onclick="goToProduct(4)">
+                  <img
+                    src="source/product_img/ip002_1.webp"
+                    alt="Ikuyo (100g Bag)"
+                  />
+                  <div class="overlay-text">
+                    <p>Ikuyo</p>
+                  </div>
+                </div>
+                <div class="box" onclick="goToProduct(5)">
+                  <img
+                    src="source/product_img/ip003_1.webp"
+                    alt="Wakaki (40g Box)"
+                  />
+                  <div class="overlay-text">
+                    <p>Wakaki</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="um">
+              <div class="brand">
+                <p>Umi Matcha</p>
+              </div>
+              <div class="product">
+                <div class="box" onclick="goToProduct(6)">
+                  <img
+                    src="source/product_img/um001_1-nobg.png"
+                    alt="Kaorimidori Matcha (30g Can)"
+                  />
+                  <div class="overlay-text">
+                    <p>Kaorimidori</p>
+                  </div>
+                </div>
+                <div class="box" onclick="goToProduct(7)">
+                  <img
+                    src="source/product_img/um002_1-nobg.png"
+                    alt="Ujihana Matcha (30g Can)"
+                  />
+                  <div class="overlay-text">
+                    <p>Ujihana</p>
+                  </div>
+                </div>
+                <div class="box" onclick="goToProduct(8)">
+                  <img
+                    src="source/product_img/um003_1-nobg.png"
+                    alt="Suigaku Matcha (30g Can)"
+                  />
+                  <div class="overlay-text">
+                    <p>Suigaku</p>
+                  </div>
+                </div>
+                <div class="box" onclick="goToProduct(9)">
+                  <img
+                    src="source/product_img/um004_1-nobg.png"
+                    alt="Kirei Matcha (30g Can)"
+                  />
+                  <div class="overlay-text">
+                    <p>Kirei</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="cardTab">
+            <h1>Shopping Card</h1>
+            <div class="listCard">
+              <div class="list">
+                <div class="image">
+                  <img
+                    src="/product_img/ip001_1.webp"
+                    alt=""
+                    width="50px"
+                    height="50px"
+                  />
+                </div>
+                <div class="name">product-name</div>
+                <div class="totalPrice">$200</div>
+                <div class="quantity">
+                  <span class="minus">-</span>
+                  <span>1</span>
+                  <span class="add">+</span>
+                </div>
+              </div>
+              <div class="list">
+                <div class="image">
+                  <img
+                    src="/product_img/ip001_1.webp"
+                    alt=""
+                    width="50px"
+                    height="50px"
+                  />
+                </div>
+                <div class="name">product-name</div>
+                <div class="totalPrice">$200</div>
+                <div class="quantity">
+                  <span class="minus">-</span>
+                  <span>1</span>
+                  <span class="add">+</span>
+                </div>
+              </div>
+              <div class="list">
+                <div class="image">
+                  <img
+                    src="/product_img/ip001_1.webp"
+                    alt=""
+                    width="50px"
+                    height="50px"
+                  />
+                </div>
+                <div class="name">product-name</div>
+                <div class="totalPrice">$200</div>
+                <div class="quantity">
+                  <span class="minus">-</span>
+                  <span>1</span>
+                  <span class="add">+</span>
+                </div>
+              </div>
+              <div class="list">
+                <div class="image">
+                  <img
+                    src="/product_img/ip001_1.webp"
+                    alt=""
+                    width="50px"
+                    height="50px"
+                  />
+                </div>
+                <div class="name">product-name</div>
+                <div class="totalPrice">$200</div>
+                <div class="quantity">
+                  <span class="minus">-</span>
+                  <span>1</span>
+                  <span class="add">+</span>
+                </div>
+              </div>
+            </div>
+            <div class="btn">
+              <button class="close">Close</button>
+              <button class="checkOut">Check Out</button>
+            </div>
+          </div>
+        </main>
+        <div class="bottom-section">
+            <div class="wave">
+              <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path
+                  d="M0,50 Q75,100 150,50 T300,50 T450,50 T600,50 T750,50 T900,50 T1050,50 T1200,50 L1200,0 L0,0 Z"
+                  class="shape-fill"
+                ></path>
+              </svg>
+            </div>
+            <footer>
+              <div class="footer-content">
+                <h3><a href="#">Sado</a></h3>
+                <p>
+                  Bringing you the finest Japanese matcha, straight from the tea
+                  fields to your cup.
+                </p>
+                <ul class="socials">
+                  <li>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                  </li>
+                  <li>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                  </li>
+                  <li>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                  </li>
+                  <li>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                  </li>
+                </ul>
+              </div>
+              <div class="footer-bottom">
+                <p>&copy; 2024 Sado. All rights reserved.</p>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </div>
+
+    <script src="script.js"></script>
+    <script src="js/main.js"></script>
+    <script></script>
+  </body>
+</html>

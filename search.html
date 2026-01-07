@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <title>search</title>
+    <link rel="stylesheet" href="catalog.css" />
+    <style>
+      .search-box {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      #search-input {
+        width: 0;
+        opacity: 0;
+        transition: 0.4s;
+        padding: 6px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      #search-input.show {
+        width: 200px;
+        opacity: 1;
+        margin-left: 10px;
+      }
+
+      #search-icon {
+        cursor: pointer;
+        font-size: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <
+      <div class="search-box">
+        <i id="search-icon" class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="search-input" placeholder="Search..." />
+      </div>
+
+      <div id="product-list"></div>
+    </main>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const searchIcon = document.getElementById("search-icon");
+        const searchInput = document.getElementById("search-input");
+        // Expand search bar when clicking icon
+        searchIcon.addEventListener("click", () => {
+          searchInput.classList.toggle("show");
+          searchInput.focus();
+        });
+
+        // Fetch products from JSON
+        fetch("source/matcha_products.json")
+          .then((res) => res.json())
+          .then((data) => {
+            products = data;
+            displayProducts(products);
+          });
+
+        // Display products
+        function displayProducts(items) {
+          productList.innerHTML = "";
+          items.forEach((item) => {
+            productList.innerHTML += `
+                <div class="product-card">
+                    <img src="${item.image}" width="120">
+                    <h3>${item.name}</h3>
+                    <p>${item.price}</p>
+                    <a href="detail.html?id=${item.id}">View Detail</a>
+                </div>
+            `;
+          });
+        }
+
+        // Search filter
+        searchInput.addEventListener("keyup", () => {
+          const keyword = searchInput.value.toLowerCase();
+
+          const filtered = products.filter((p) =>
+            p.name.toLowerCase().includes(keyword)
+          );
+
+          displayProducts(filtered);
+        });
+      });
+    </script>
+  </body>
+</html>

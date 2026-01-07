@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail-page</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Titan+One&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/detail_page.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Aclonica&family=Ancizar+Sans:ital,wght@0,100..1000;1,100..1000&family=Cal+Sans&family=Dangrek&family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Tagesschrift&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/x-icon" href="product_img/sado_logo3.1.png" />
+
+    <style>
+      .cardTab {
+        width: 400px;
+        background-color: #a8d084;
+        color: wheat;
+        position: fixed;
+        inset: 0 -400px 0 auto;
+        display: grid;
+        grid-template-rows: 70px 1fr 70px;
+        z-index: 1;
+        transition: 0.5s;
+      }
+
+      body.showCard .cardTab {
+        inset: 0 0 0 auto;
+      }
+      body.showCard .all-products {
+        transform: translateX(-250px);
+      }
+      .cardTab h1 {
+        padding: 20px;
+        margin: 0;
+        font-weight: 300;
+      }
+      .cardTab .btn {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .cardTab button {
+        background-color: pink;
+        border: none;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .cardTab .btn .close {
+        background-color: white;
+      }
+
+      .cardTab .image {
+        width: 100px;
+        height: 50px;
+      }
+      .cardTab .list {
+        display: grid;
+        grid-template-columns: 70px 150px 50px 1fr;
+        gap: 10px;
+        text-align: center;
+        align-items: center;
+      }
+      .listCard .quantity span {
+        display: inline-block;
+        width: 25px;
+        height: 25px;
+        background-color: wheat;
+        border-radius: 50%;
+        cursor: pointer;
+        color: black;
+      }
+      .listCard .quantity span:nth-child(2) {
+        background-color: transparent;
+        color: wheat;
+      }
+      .listCard .list:nth-child(even) {
+        background-color: #97c172;
+      }
+      .listCArd {
+        overflow: auto;
+      }
+      .listCard::-webkit-scrollbar {
+        width: 0;
+      }
+    </style>
+  </head>
+  <body class="">
+    <div class="cardTab">
+      <h1>Shopping Card</h1>
+      <div class="listCard">
+        <div class="list"></div>
+      </div>
+      <div class="btn">
+        <button class="close">Close</button>
+        <button class="checkOut" onclick="goToCheckOut()">Check Out</button>
+      </div>
+    </div>
+
+    <div class="nav_bar">
+      <div class="nav_left">
+        <nav>
+          <ul>
+            <li><a href="Index.html">Home</a></li>
+            <li><a href="Index.html#sixth-section">About</a></li>
+            <li><a href="#Contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="logo">
+        <a href="Index.html"
+          ><img src="./product_img/sado_logo3.1.png" alt="sado_logo"
+        /></a>
+      </div>
+      <div class="nav_right">
+        <nav>
+          <ul>
+            <li>
+              <div class="search">
+                <div class="search-icon">
+                  <i class="fa-solid fa-search"></i>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="cart">
+                <div class="cart-icon">
+                  <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <div class="detail" id="detailPage">
+      <div class="container">
+        <button class="back-button" onclick="backToCatalog()">
+          <i class="fa-solid fa-angle-left"></i>
+        </button>
+        <div class="content">
+          <div class="product-detail">
+            <div class="product-layout">
+              <div class="img-section">
+                <div class="main-img-container">
+                  <div class="main-img">
+                    <img id="mainImg" src="" alt="Product Image" />
+                  </div>
+                  <div class="thumbnail-img" id="thumbnails"></div>
+                </div>
+              </div>
+              <div class="detail-section">
+                <h1 class="product-name" id="productTitle"></h1>
+                <p class="shop" id="shop"></p>
+                <div class="product-rating">
+                  <span class="stars" id="productStars"></span>
+                  <span class="reviews" id="productRating"></span>
+                </div>
+                <div class="price" id="productPrice"></div>
+                <div class="description">
+                  <div class="description-container">
+                    <p id="productDescription"></p>
+                  </div>
+                </div>
+                <div class="quantity-section">
+                  <div class="quantity-controls">
+                    <button class="qty-btn" onclick="decreaseQty()">-</button>
+                    <input
+                      type="number"
+                      id="quantity"
+                      class="qty-input"
+                      value="1"
+                      min="1"
+                      max="10"
+                      readonly
+                    />
+                    <button class="qty-btn" onclick="increaseQty()">+</button>
+                  </div>
+                  <button class="add-to-cart-btn" onclick="addToCart()">
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="recommendations">
+            <h2>You May Also Like</h2>
+            <div class="recommendations-grid" id="recommendationsGrid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="notification" class="notification">added to cart!</div>
+
+    <script src="./js/main.js"></script>
+
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        let iconCard = document.querySelector(".cart-icon");
+        let body = document.querySelector("body");
+        let closeBtn = document.querySelector(".cardTab .close");
+
+        if (iconCard) {
+          iconCard.addEventListener("click", () => {
+            body.classList.toggle("showCard");
+          });
+        }
+
+        if (closeBtn) {
+          closeBtn.addEventListener("click", () => {
+            body.classList.remove("showCard");
+          });
+        }
+      });
+    </script>
+
+    <script>
+      window.onload = function () {
+        initDetailPage();
+      };
+    </script>
+  </body>
+</html>
